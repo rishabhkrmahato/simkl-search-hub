@@ -5,8 +5,8 @@ Live URL: `https://rishabhkrmahato.github.io/simkl-search-hub/`
 ## File Map
 
 - `index.html` — Single-file vanilla HTML/CSS/JS launchpad (consolidated `<style>` + single IIFE). Preserves `#quick-section`, `#all-section`, `#soundtrack-box` anchors for `manifest.json` shortcuts.
-- `sw.js` — Service worker (`VERSION = 'v10'`, `CACHE_PREFIX = 'simkl-search-hub-'`). Network-first `navigate` (OK + non-redirected only, `e.waitUntil`), SWR with `e.waitUntil(net)` for Google Fonts and static assets.
-- `manifest.json` — PWA manifest (`id: "./"`, `#000000` theme/background, `icon-192.png`, `icon-512.png`, shortcuts, `related_applications`).
+- `sw.js` — Service worker (`VERSION = 'v11'`, `CACHE_PREFIX = 'simkl-search-hub-'`). Network-first `navigate` (OK + non-redirected only, `e.waitUntil`), SWR with `e.waitUntil(net)` for Google Fonts and static assets.
+- `manifest.json` — PWA manifest (`id: "/simkl-search-hub/"`, `#000000` theme/background, `icon-192.png`, `icon-512.png`, shortcuts, `related_applications`).
 - `icon-192.png`, `icon-512.png` — App icons (do not alter or delete).
 - `.nojekyll`, `.gitignore`, `README.md` — GitHub Pages & repo hygiene.
 

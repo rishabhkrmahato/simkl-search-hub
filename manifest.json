@@ -1,7 +1,7 @@
 {
   "name": "Simkl Search Hub",
   "short_name": "Search Hub",
-  "id": "./",
+  "id": "/simkl-search-hub/",
   "description": "A lively search launchpad for films, series, streaming apps and entertainment databases.",
   "start_url": "./",
   "scope": "./",

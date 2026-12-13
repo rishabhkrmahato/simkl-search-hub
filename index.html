@@ -47,7 +47,10 @@ html.modal-open { overflow: hidden; }
 body {
   margin: 0;
   min-height: 100dvh;
-  background: radial-gradient(ellipse 72% 300px at 50% -40px, rgba(183, 195, 255, 0.06), transparent 72%), var(--bg);
+  background:
+    radial-gradient(ellipse 60% 240px at 14% -20px, rgba(150, 170, 255, 0.08), transparent 70%),
+    radial-gradient(ellipse 48% 200px at 88% -20px, rgba(230, 83, 112, 0.05), transparent 68%),
+    var(--bg);
   color: var(--text);
   font: 15px/1.45 var(--body);
   overscroll-behavior-y: none;
@@ -57,9 +60,9 @@ button { touch-action: manipulation; }
 .hidden { display: none !important; }
 
 .wrap {
-  width: min(780px, 100%);
+  width: min(1100px, 100%);
   margin: 0 auto;
-  padding: calc(var(--sat) + 14px) max(clamp(14px, 3vw, 24px), env(safe-area-inset-right, 0px)) calc(32px + var(--sab)) max(clamp(14px, 3vw, 24px), env(safe-area-inset-left, 0px));
+  padding: calc(var(--sat) + 14px) max(clamp(14px, 3.5vw, 34px), env(safe-area-inset-right, 0px)) calc(32px + var(--sab)) max(clamp(14px, 3.5vw, 34px), env(safe-area-inset-left, 0px));
 }
 
 /* Header */
@@ -160,19 +163,78 @@ header {
 @keyframes borderShift { to { background-position: 0 0, 220% 0; } }
 @keyframes ctaSweep { to { transform: translateX(130%); } }
 
-/* Tagline */
+/* Hero & Tagline */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.hero-eyebrow, .hero-sub { display: none; }
 .tagline {
-  margin: 0 0 12px;
+  margin: 0;
   font-family: var(--head);
-  font-size: clamp(1.12rem, 3.6vw, 1.45rem);
-  font-weight: 700;
-  line-height: 1.2;
+  font-size: 1.22rem;
+  font-weight: 800;
+  line-height: 1.15;
   letter-spacing: -.025em;
   color: var(--text);
   text-wrap: balance;
 }
-.tagline span { color: var(--accent-ui); }
-body.has-query .tagline { display: none; }
+.hero-copy br { display: none; }
+.hero-accent {
+  background: linear-gradient(100deg, #7be3ff, #b7c3ff, #ffd36b, #7be3ff);
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: heroSheen 9s ease-in-out infinite;
+}
+@keyframes heroSheen {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@media (min-width: 820px) {
+  .hero {
+    grid-template-columns: minmax(0, 1.05fr) minmax(380px, 1fr);
+    gap: 28px;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+  .hero-copy br { display: inline; }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    margin-bottom: 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(183, 195, 255, .24);
+    background: rgba(183, 195, 255, .07);
+    color: var(--accent-ui);
+    font: 700 .72rem var(--head);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  .tagline {
+    font-size: clamp(2.1rem, 3.6vw, 2.85rem);
+    line-height: 1.06;
+    letter-spacing: -.035em;
+  }
+  .hero-sub {
+    display: block;
+    margin: 12px 0 0;
+    color: var(--muted);
+    font-size: .92rem;
+    line-height: 1.45;
+    max-width: 44ch;
+  }
+}
+body.has-query .hero-copy { display: none; }
+body.has-query .hero {
+  grid-template-columns: 1fr;
+  max-width: 780px;
+  margin: 0 auto 18px;
+}
 
 /* Search Deck */
 .deck {
@@ -180,31 +242,50 @@ body.has-query .tagline { display: none; }
   overflow: hidden;
   padding: 13px;
   border-radius: 20px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  transition: border-color .2s;
+  border: 1px solid var(--line-hi);
+  background: linear-gradient(155deg, #101018, #09090e);
+  box-shadow: 0 22px 54px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.07);
+  --rx: 0; --ry: 0; --s: 1;
+  transform: perspective(1000px) rotateX(calc(var(--rx) * 1deg)) rotateY(calc(var(--ry) * 1deg)) scale(var(--s));
+  transition: transform .55s cubic-bezier(.22, 1, .36, 1), border-color .2s;
+  animation: deckIn .38s cubic-bezier(.22, 1.2, .36, 1) both;
 }
+.deck.tilting { transition: transform .12s ease-out, border-color .2s; }
+.deck > :not(.deck-glare) { position: relative; z-index: 1; }
+.deck-glare {
+  display: block;
+  position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0;
+  background: radial-gradient(340px circle at var(--gx, 50%) var(--gy, 0%), rgba(255,255,255,.11), transparent 62%);
+  transition: opacity .28s;
+}
+.deck.tilting:not(:focus-within) .deck-glare { opacity: 1; }
 .deck::before {
   content: "";
   position: absolute;
   inset: 0 0 auto;
+  z-index: 2;
   height: 2px;
   background: linear-gradient(90deg, transparent, var(--accent-ui), var(--pop), var(--simkl), transparent);
   background-size: 200% 100%;
-  opacity: 0;
+  opacity: .42;
   pointer-events: none;
   transition: opacity .2s;
+  animation: deckSweep 7.5s linear infinite;
 }
-.deck:focus-within { border-color: var(--line-hi); }
+.deck:focus-within { border-color: var(--line-hi); transform: none !important; }
 .deck:focus-within::before {
   opacity: 1;
-  animation: deckSweep 2.4s linear infinite;
+  animation-duration: 2.2s;
 }
-.deck.flash { animation: deckFlash 420ms ease-out; }
+.deck.flash { animation: deckIn .38s cubic-bezier(.22, 1.2, .36, 1) both, deckFlash 420ms ease-out; }
+@keyframes deckIn {
+  from { opacity: 0; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
+}
 @keyframes deckSweep { to { background-position: 200% 0; } }
 @keyframes deckFlash {
   0% { border-color: var(--pop); box-shadow: 0 0 0 2px rgba(255, 211, 107, .28); }
-  100% { border-color: var(--line); box-shadow: none; }
+  100% { border-color: var(--line-hi); box-shadow: 0 22px 54px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.07); }
 }
 
 .deck-fields {
@@ -369,7 +450,7 @@ body.has-query .tagline { display: none; }
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 86px;
+  min-height: 84px;
   padding: 13px 8px 11px;
   border-radius: 16px;
   border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--line));
@@ -443,29 +524,87 @@ body.has-query .tagline { display: none; }
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.tile-meta {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
 .keycap {
   display: none;
-  position: absolute;
-  top: 7px;
-  left: 8px;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 6px;
+  border: 1px solid var(--line-hi);
+  background: #0b0b12;
+  color: var(--muted);
   font-family: var(--head);
-  font-size: .64rem;
+  font-size: .68rem;
   font-weight: 700;
   line-height: 1;
+}
+.tile-arrow {
+  font-size: .82rem;
+  line-height: 1;
   color: var(--muted);
-  opacity: .55;
+  transition: transform .16s cubic-bezier(.22, 1, .36, 1), color .16s;
 }
-@media (hover: hover) and (pointer: fine) {
-  .keycap { display: block; }
-}
-.copy-badge {
+.tile[data-copy="1"] .tile-meta { display: contents; }
+.tile[data-copy="1"] .keycap { display: none; }
+.tile[data-copy="1"] .tile-arrow {
   position: absolute;
   top: 6px;
   right: 7px;
   font-size: .74rem;
-  line-height: 1;
-  color: var(--muted);
   opacity: .85;
+}
+@media (min-width: 820px) {
+  .quick-grid { gap: 12px; }
+  .quick-grid .tile {
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: left;
+    min-height: 70px;
+    padding: 13px 15px;
+    gap: 13px;
+    background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 8%, #0e0e15), #09090e 78%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+  }
+  .quick-grid .tile-icon {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    border-radius: 12px;
+    font-size: .8rem;
+  }
+  .quick-grid .tile-name {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    font-size: .96rem;
+  }
+  .quick-grid .tile .tile-meta {
+    display: inline-flex;
+    margin-left: auto;
+  }
+  .quick-grid .tile .tile-arrow {
+    position: static;
+    font-size: .86rem;
+    opacity: .72;
+  }
+}
+@media (min-width: 820px) and (hover: hover) and (pointer: fine) {
+  .quick-grid .tile .keycap { display: inline-grid; }
+}
+@media (hover: hover) {
+  .quick-grid .tile:hover .tile-arrow {
+    transform: translate(2px, -2px);
+    color: var(--text);
+    opacity: 1;
+  }
 }
 
 /* Soundtracks Strip */
@@ -592,22 +731,43 @@ body.has-query .tagline { display: none; }
 .f-sign {
   display: inline-flex;
   align-items: center;
-  padding: 5px 11px;
+  padding: 6px 13px;
   border-radius: 999px;
-  border: 1px solid var(--line-hi);
-  background: var(--surface);
-  color: var(--accent-ui);
+  border: 1px solid transparent;
+  background:
+    linear-gradient(#0b0b12, #0b0b12) padding-box,
+    linear-gradient(100deg, rgba(123, 227, 255, .65), rgba(183, 195, 255, .7), rgba(255, 211, 107, .65)) border-box;
+  box-shadow: 0 4px 16px rgba(123, 227, 255, .08);
+  color: var(--text);
   font-family: var(--head);
   font-weight: 800;
   font-size: .78rem;
+  letter-spacing: -.01em;
   text-decoration: none;
-  transition: border-color .16s, transform .14s;
+  transition: transform .16s cubic-bezier(.22, 1, .36, 1), box-shadow .18s, filter .18s;
 }
-.f-sign:hover { border-color: var(--accent-ui); }
+.f-sign:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 22px rgba(183, 195, 255, .18);
+  filter: brightness(1.08);
+}
 .f-sign:active { transform: scale(.95); }
 .f-legal { margin: 0; line-height: 1.5; }
 .f-legal a { color: var(--text); text-decoration: none; font-weight: 600; }
 .f-legal a:hover { text-decoration: underline; }
+.f-legal a.f-source {
+  color: var(--muted);
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px dotted var(--line-hi);
+  padding-bottom: 1px;
+  transition: color .16s, border-color .16s;
+}
+.f-legal a.f-source:hover {
+  color: var(--text);
+  text-decoration: none;
+  border-bottom-color: var(--accent-ui);
+}
 
 /* Toast & Modals */
 .toast {
@@ -822,7 +982,7 @@ body.has-query .tagline { display: none; }
 }
 .pwa-fine { margin: 8px 0 0; text-align: center; font-size: .72rem; color: var(--muted); }
 
-:is(.tile, .btn, .pill-btn, .chip, .recent-chip, .sheet-x, .f-sign):focus-visible {
+:is(.tile, .btn, .pill-btn, .chip, .recent-chip, .sheet-x, .f-sign, .f-source):focus-visible {
   outline: 2px solid var(--accent-ui);
   outline-offset: 2px;
 }
@@ -857,9 +1017,15 @@ body.has-query .tagline { display: none; }
     </div>
   </header>
 
-  <h1 class="tagline">Every search, <span>one launchpad.</span></h1>
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="hero-eyebrow">Entertainment Launchpad</span>
+      <h1 class="tagline">Every search, <br><span class="hero-accent">one launchpad.</span></h1>
+      <p class="hero-sub">One title across streaming, databases, reviews, and soundtracks.</p>
+    </div>
 
-  <section class="deck" aria-label="Search controls">
+    <section class="deck" aria-label="Search controls">
+      <span class="deck-glare" aria-hidden="true"></span>
     <div class="deck-fields">
       <input id="title" type="text" autocomplete="off" enterkeyhint="done" placeholder="Movie, show, or anime…" aria-label="Title">
       <input id="year" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" enterkeyhint="done" placeholder="Year" aria-label="Year">
@@ -881,6 +1047,7 @@ body.has-query .tagline { display: none; }
       <button class="btn subtle" id="clear" type="button">Clear</button>
     </div>
     <div class="recent-row hidden" id="recent-titles" aria-label="Recent titles"></div>
+  </section>
   </section>
 
   <section class="section" id="quick-section">
@@ -920,8 +1087,8 @@ body.has-query .tagline { display: none; }
   </section>
 
   <footer class="site-footer">
-    <a class="f-sign" href="https://www.google.com/search?q=rishabhkrm&amp;nfpr=1" target="_blank" rel="noopener noreferrer" aria-label="rishabhkrm: opens a Google search, then a Gravatar profile on alternate clicks">@rishabhkrm™</a>
-    <p class="f-legal">© 2026 <a href="https://github.com/rishabhkrmahato" target="_blank" rel="noopener noreferrer">rishabhkrmahato</a> · Fan-made hub · Trademarks belong to their respective owners.</p>
+    <a class="f-sign" href="https://www.google.com/search?q=rishabhkrm&amp;nfpr=1" target="_blank" rel="noopener noreferrer" aria-label="rishabhkrm: opens a Google search, then drrkm.pages.dev on alternate clicks">@rishabhkrm™</a>
+    <p class="f-legal">Fan-made hub · Trademarks belong to their respective owners · <a class="f-source" href="https://github.com/rishabhkrmahato/simkl-search-hub" target="_blank" rel="noopener noreferrer">source</a></p>
   </footer>
 </div>
 
@@ -1262,32 +1429,37 @@ body.has-query .tagline { display: none; }
     b.className = 'tile';
     b.dataset.id = p.id;
     b.style.setProperty('--accent', p.accent || '#b7c3ff');
-    if (typeof index === 'number') {
-      b.style.setProperty('--i', String(index));
-      const key = document.createElement('span');
-      key.className = 'keycap';
-      key.setAttribute('aria-hidden', 'true');
-      key.textContent = String(index + 1);
-      b.append(key);
-    }
+    const isPinned = typeof index === 'number';
+    if (isPinned) b.style.setProperty('--i', String(index));
     const label = p.fullName || p.name;
     const copyMode = isCopyOpen(p);
+    if (copyMode) b.dataset.copy = '1';
     b.setAttribute('aria-label', copyMode ? label + ' (copy query and open)' : 'Search ' + label);
-    if (copyMode) {
-      const badge = document.createElement('span');
-      badge.className = 'copy-badge';
-      badge.setAttribute('aria-hidden', 'true');
-      badge.textContent = '⧉';
-      b.append(badge);
-    }
+
     const ico = document.createElement('span');
     ico.className = 'tile-icon';
     ico.setAttribute('aria-hidden', 'true');
     ico.textContent = p.abbr;
+
     const name = document.createElement('span');
     name.className = 'tile-name';
     name.textContent = p.name;
-    b.append(ico, name);
+
+    const meta = document.createElement('span');
+    meta.className = 'tile-meta';
+    meta.setAttribute('aria-hidden', 'true');
+    if (isPinned) {
+      const key = document.createElement('span');
+      key.className = 'keycap';
+      key.textContent = String(index + 1);
+      meta.append(key);
+    }
+    const arrow = document.createElement('span');
+    arrow.className = 'tile-arrow';
+    arrow.textContent = copyMode ? '⧉' : '↗';
+    meta.append(arrow);
+
+    b.append(ico, name, meta);
     b.addEventListener('click', () => launchPreset(p));
     return b;
   }
@@ -1430,6 +1602,68 @@ body.has-query .tagline { display: none; }
   });
   $('toggle-directory').addEventListener('click', () => setDirectoryOpen(!directoryOpen));
 
+  // Guarded 3D tilt + glare on Search Deck (desktop hover + mobile touch)
+  (function () {
+    if (!deckEl) return;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    if (reduced.matches) return;
+
+    let rafId = 0;
+    let lastX = 0;
+    let lastY = 0;
+    let lastType = 'mouse';
+
+    function resetTilt() {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+      deckEl.classList.remove('tilting');
+      deckEl.style.setProperty('--rx', '0');
+      deckEl.style.setProperty('--ry', '0');
+      deckEl.style.setProperty('--s', '1');
+    }
+
+    function applyTilt() {
+      rafId = 0;
+      if (reduced.matches || deckEl.matches(':focus-within')) {
+        resetTilt();
+        return;
+      }
+      const r = deckEl.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      const maxTilt = lastType === 'touch' ? 2.6 : 3.5;
+      const px = Math.max(0, Math.min(1, (lastX - r.left) / r.width));
+      const py = Math.max(0, Math.min(1, (lastY - r.top) / r.height));
+      const rx = Math.max(-maxTilt, Math.min(maxTilt, (0.5 - py) * 2 * maxTilt));
+      const ry = Math.max(-maxTilt, Math.min(maxTilt, (px - 0.5) * 2 * maxTilt));
+      deckEl.classList.add('tilting');
+      deckEl.style.setProperty('--rx', rx.toFixed(2));
+      deckEl.style.setProperty('--ry', ry.toFixed(2));
+      deckEl.style.setProperty('--gx', (px * 100).toFixed(1) + '%');
+      deckEl.style.setProperty('--gy', (py * 100).toFixed(1) + '%');
+    }
+
+    function onPointer(e) {
+      if (reduced.matches || deckEl.matches(':focus-within')) {
+        if (deckEl.classList.contains('tilting')) resetTilt();
+        return;
+      }
+      if (e.type === 'pointerdown' && e.pointerType === 'touch') {
+        deckEl.style.setProperty('--s', '.992');
+      }
+      lastType = e.pointerType || 'mouse';
+      lastX = e.clientX;
+      lastY = e.clientY;
+      if (!rafId) rafId = requestAnimationFrame(applyTilt);
+    }
+
+    deckEl.addEventListener('pointerdown', onPointer, { passive: true });
+    deckEl.addEventListener('pointermove', onPointer, { passive: true });
+    deckEl.addEventListener('pointerup', resetTilt);
+    deckEl.addEventListener('pointerleave', resetTilt);
+    deckEl.addEventListener('pointercancel', resetTilt);
+    deckEl.addEventListener('focusin', resetTilt);
+  })();
+
   // Desktop cursor spotlight on tiles
   document.addEventListener('pointermove', e => {
     if (e.pointerType === 'touch') return;
@@ -1446,7 +1680,7 @@ body.has-query .tagline { display: none; }
     if (!a) return;
     const dest = [
       ['https://www.google.com/search?q=rishabhkrm&nfpr=1', 'Google search'],
-      ['https://gravatar.com/rishabhkrm', 'Gravatar profile']
+      ['https://drrkm.pages.dev', 'drrkm.pages.dev']
     ];
     let i = 0;
     const hint = () => { a.title = 'Opens: ' + dest[i][1] + ' (alternates on each click)'; };

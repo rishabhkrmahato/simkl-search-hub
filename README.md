@@ -1,20 +1,50 @@
+<div align="center">
+
+<img src="./icon-192.png" width="84" alt="Simkl Search Hub icon">
+
 # Simkl Search Hub
 
-A pitch-black (`#000000`) Kinetic AMOLED search launchpad PWA for films, series, anime, streaming services, reviews, and databases.
+**Every search, one launchpad — a Kinetic AMOLED PWA for films, series, anime, streaming, and soundtracks.**
 
-**Live URL:** https://rishabhkrmahato.github.io/simkl-search-hub/
+[![Live App](https://img.shields.io/badge/Live_App-Launch_Hub-7be3ff?style=for-the-badge&labelColor=09090e)](https://rishabhkrmahato.github.io/simkl-search-hub/)
+[![PWA](https://img.shields.io/badge/PWA-Installable-b7c3ff?style=for-the-badge&labelColor=09090e)](https://rishabhkrmahato.github.io/simkl-search-hub/)
+[![AMOLED #000](https://img.shields.io/badge/AMOLED-%23000000-000000?style=for-the-badge&labelColor=09090e)](https://rishabhkrmahato.github.io/simkl-search-hub/)
+[![Vanilla JS](https://img.shields.io/badge/Vanilla_JS-Zero_Dependencies-ffd36b?style=for-the-badge&labelColor=09090e)](https://rishabhkrmahato.github.io/simkl-search-hub/)
 
-## Add to Simkl (Custom Search)
+</div>
 
-1. Open **Add to Simkl** in the hub header and copy your hub URL (`?title=%+TITLE+%&year=%YEAR%`).
-2. Go to Simkl **Settings → Custom Search**, add a link named **Search Hub**, paste the URL, and save.
-3. On any Simkl movie, show, or anime page, open **Custom Search** (or **Search On** in the Simkl app) and pick **Search Hub**—title and year arrive pre-filled.
+---
 
-## Features
+## Why It Exists & Highlights
 
-- **Focused Search Deck:** Title + Year inputs, `+ Year` toggle, `Copy`, direct `Simkl ↗` search, `Randomize`, `Clear`, and up to 4 recent-title chips (`localStorage`, saved only on launch/copy).
-- **3×3 Pinned Grid + 27-Destination Directory:** Instant launch to JustWatch, Netflix, Prime Video, JioHotstar, IMDb, YouTube, Reddit, Google, Stream with VPN, Letterboxd, TMDb, Trakt, MAL, AniList, and more.
-- **Mobile Copy & Open (`⧉`):** On mobile/touch devices, apps with unreliable deep-link search (Netflix, Prime Video, JioHotstar) and Stream with VPN across all devices copy the clean query to clipboard and open the service for instant paste.
-- **Desktop Hotkeys:** Press `/` to focus the title input, `1`–`9` to launch pinned tiles, and `Escape` to blur inputs or close modals.
-- **Soundtracks Strip:** One-tap soundtrack lookups on YouTube Music, Google OST, and Soundtrakd.
-- **Zero-Dependency PWA:** Vanilla HTML/CSS/JS with no build step, safe-area support, `prefers-reduced-motion` compliance, and offline shell caching via `sw.js`.
+Instead of re-typing titles across streaming apps, rating sites, anime trackers, and soundtrack finders, **Simkl Search Hub** pairs directly with Simkl Custom Search and launches any destination in one tap.
+
+- **Dual-Device Billboard Layout:** Spacious `1100px` split hero with a cursor-reactive 3D tilt/glare Search Deck and keycap-styled horizontal Pinned cards on desktop (`≥ 820px`), paired with a zero-scroll 3×3 thumb grid on mobile.
+- **Mobile Copy & Open (`⧉`):** On mobile/touch devices, streaming apps without reliable search deep links (Netflix, Prime Video, JioHotstar) — plus Stream with VPN everywhere — copy your clean query to the clipboard and open the service for instant paste.
+- **27 Curated Destinations + 3 Soundtrack Pickers:** Pinned 9-pick grid plus a filterable Explore directory across Streaming, Databases, Reviews, Anime, and Community & Tools, along with YouTube Music, Google OST, and Soundtrakd soundtrack lookups.
+- **100% Private Local Storage:** Zero analytics, zero tracking, and zero frameworks. Up to 4 recent titles stay strictly in your browser's `localStorage` and are saved only when you launch or copy.
+
+---
+
+## Add to Simkl in 3 Steps
+
+1. Open the [live hub](https://rishabhkrmahato.github.io/simkl-search-hub/) and click **Add to Simkl** in the header to copy your pre-configured Custom Search link: `https://rishabhkrmahato.github.io/simkl-search-hub/?title=%+TITLE+%&year=%YEAR%`
+2. In Simkl **Settings → Custom Search**, add a link named **Search Hub**, paste the URL, and save.
+3. On any Simkl movie, show, or anime page, open **Custom Search** (or **Search On** in the Simkl app) and choose **Search Hub** — title and year arrive pre-filled above the fold.
+
+---
+
+## Keyboard Shortcuts
+
+| Key | Action |
+| :--- | :--- |
+| `/` | Focus the title input |
+| `1` – `9` | Launch the corresponding pinned destination |
+| `Enter` | Dismiss the active title/year input |
+| `Esc` | Blur the active input or close open modals |
+
+---
+
+<div align="center">
+  <sub>Built by <a href="https://drrkm.pages.dev">@rishabhkrm</a> · Pure HTML, CSS, JavaScript &amp; Service Worker offline shell</sub>
+</div>

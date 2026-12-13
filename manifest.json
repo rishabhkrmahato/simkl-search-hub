@@ -1,6 +1,7 @@
 {
   "name": "Simkl Search Hub",
   "short_name": "Search Hub",
+  "id": "./",
   "description": "A lively search launchpad for films, series, streaming apps and entertainment databases.",
   "start_url": "./",
   "scope": "./",
@@ -9,8 +10,8 @@
     "standalone",
     "minimal-ui"
   ],
-  "background_color": "#0b0d18",
-  "theme_color": "#0b0d18",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "categories": [
     "entertainment",
     "utilities"
@@ -61,7 +62,7 @@
   "related_applications": [
     {
       "platform": "webapp",
-      "url": "https://rishabhkrmahato.github.io/a-noob-geek-pc-stuff/on-my-pixel/simkl-search-hub/manifest.json"
+      "url": "https://rishabhkrmahato.github.io/simkl-search-hub/manifest.json"
     }
   ],
   "prefer_related_applications": false

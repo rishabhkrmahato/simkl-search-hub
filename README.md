@@ -28,7 +28,7 @@ Instead of re-typing titles across streaming apps, rating sites, anime trackers,
 
 ## Add to Simkl in 3 Steps
 
-1. Open the [live hub](https://rishabhkrmahato.github.io/simkl-search-hub/) and click **Add to Simkl** in the header to copy your pre-configured Custom Search link: `https://rishabhkrmahato.github.io/simkl-search-hub/?title=%+TITLE+%&year=%YEAR%`
+1. Open the [live hub](https://rishabhkrmahato.github.io/simkl-search-hub/) and click the top-left Search Hub `+` icon in the header to copy your pre-configured Custom Search link: `https://rishabhkrmahato.github.io/simkl-search-hub/?title=%+TITLE+%&year=%YEAR%`
 2. In Simkl **Settings → Custom Search**, add a link named **Search Hub**, paste the URL, and save.
 3. On any Simkl movie, show, or anime page, open **Custom Search** (or **Search On** in the Simkl app) and choose **Search Hub** — title and year arrive pre-filled above the fold.
 

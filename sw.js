@@ -1,5 +1,5 @@
 // Simkl Search Hub service worker. Bump VERSION whenever you push changes.
-const VERSION = 'v12';
+const VERSION = 'v13';
 const CACHE_PREFIX = 'simkl-search-hub-';
 const SHELL = CACHE_PREFIX + 'shell-' + VERSION;
 const FONTS = CACHE_PREFIX + 'fonts-v1';

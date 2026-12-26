@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./icon-192.png" width="84" alt="Simkl Search Hub icon">
+<img src="./assets/icons/icon-192.png" width="84" alt="Simkl Search Hub icon">
 
 # Simkl Search Hub
 

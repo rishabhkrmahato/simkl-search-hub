@@ -1,9 +1,9 @@
 // Simkl Search Hub service worker. Bump VERSION whenever you push changes.
-const VERSION = 'v13';
+const VERSION = 'v15';
 const CACHE_PREFIX = 'simkl-search-hub-';
 const SHELL = CACHE_PREFIX + 'shell-' + VERSION;
 const FONTS = CACHE_PREFIX + 'fonts-v1';
-const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png'];
+const ASSETS = ['./', './index.html', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(

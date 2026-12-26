@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <clipPath id="squircle">
+      <rect width="512" height="512" rx="116" ry="116"/>
+    </clipPath>
+    <clipPath id="lens">
+      <circle cx="222" cy="222" r="91"/>
+    </clipPath>
+
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#10111a"/>
+      <stop offset="100%" stop-color="#050508"/>
+    </linearGradient>
+
+    <radialGradient id="amb-indigo" cx="0.22" cy="0.18" r="0.62">
+      <stop offset="0%" stop-color="#7c8eff" stop-opacity="0.27"/>
+      <stop offset="52%" stop-color="#5d6ee6" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#7c8eff" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="amb-gold" cx="0.82" cy="0.84" r="0.52">
+      <stop offset="0%" stop-color="#ffd36b" stop-opacity="0.20"/>
+      <stop offset="55%" stop-color="#e8be6a" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#ffd36b" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="top-sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.07"/>
+      <stop offset="38%" stop-color="#ffffff" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="top-rim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#b7c3ff" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#eef2ff" stop-opacity="0.24"/>
+      <stop offset="54%" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="78%" stop-color="#ffd36b" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#ffd36b" stop-opacity="0"/>
+    </linearGradient>
+
+    <radialGradient id="emblem-halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#7c8eff" stop-opacity="0.18"/>
+      <stop offset="60%" stop-color="#7be3ff" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="lens-glass" cx="0.36" cy="0.30" r="0.74">
+      <stop offset="0%" stop-color="#2c3e5a" stop-opacity="0.88"/>
+      <stop offset="55%" stop-color="#141928" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#090b12" stop-opacity="0.95"/>
+    </radialGradient>
+
+    <linearGradient id="ring" x1="0.15" y1="0.1" x2="0.88" y2="0.9">
+      <stop offset="0%" stop-color="#f3f5ff"/>
+      <stop offset="48%" stop-color="#c4ceff"/>
+      <stop offset="100%" stop-color="#8fa3ff"/>
+    </linearGradient>
+
+    <linearGradient id="meridian" gradientUnits="userSpaceOnUse" x1="222" y1="126" x2="222" y2="318">
+      <stop offset="0%" stop-color="#eef2ff" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#b7c3ff" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#96a8ff" stop-opacity="0.76"/>
+    </linearGradient>
+
+    <linearGradient id="handle" gradientUnits="userSpaceOnUse" x1="298" y1="298" x2="386" y2="386">
+      <stop offset="0%" stop-color="#a2f0ff"/>
+      <stop offset="45%" stop-color="#69d9ff"/>
+      <stop offset="100%" stop-color="#38b6f2"/>
+    </linearGradient>
+
+    <linearGradient id="glint" gradientUnits="userSpaceOnUse" x1="146" y1="148" x2="196" y2="202">
+      <stop offset="0%" stop-color="#fff4cc" stop-opacity="0.88"/>
+      <stop offset="60%" stop-color="#ffd36b" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#ffd36b" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#squircle)">
+    <rect width="512" height="512" fill="url(#bg)"/>
+    <rect width="512" height="512" fill="url(#amb-indigo)"/>
+    <rect width="512" height="512" fill="url(#amb-gold)"/>
+    <rect width="512" height="220" fill="url(#top-sheen)"/>
+    <path d="M104 1 H408" stroke="url(#top-rim)" stroke-width="2" stroke-linecap="round"/>
+
+    <circle cx="242" cy="240" r="176" fill="url(#emblem-halo)"/>
+
+    <!-- Handle -->
+    <line x1="298" y1="298" x2="386" y2="386" stroke="#000000" stroke-opacity="0.34" stroke-width="42" stroke-linecap="round" transform="translate(0,8)"/>
+    <line x1="298" y1="298" x2="386" y2="386" stroke="url(#handle)" stroke-width="38" stroke-linecap="round"/>
+    <line x1="308" y1="297" x2="378" y2="367" stroke="#e4faff" stroke-opacity="0.50" stroke-width="6" stroke-linecap="round"/>
+
+    <!-- Lens depth shadow -->
+    <circle cx="222" cy="230" r="106" fill="#000000" fill-opacity="0.38"/>
+
+    <!-- Lens interior & globe meridians -->
+    <g clip-path="url(#lens)">
+      <circle cx="222" cy="222" r="91" fill="url(#lens-glass)"/>
+      <circle cx="192" cy="184" r="76" fill="#7be3ff" fill-opacity="0.09"/>
+      <line x1="126" y1="222" x2="318" y2="222" stroke="url(#meridian)" stroke-width="14"/>
+      <path d="M222 126 C168 176 168 268 222 318" fill="none" stroke="url(#meridian)" stroke-width="14" stroke-linecap="round"/>
+      <path d="M222 126 C276 176 276 268 222 318" fill="none" stroke="url(#meridian)" stroke-width="14" stroke-linecap="round"/>
+      <path d="M149 200 A76 76 0 0 1 186 155" fill="none" stroke="url(#glint)" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="164" cy="176" r="3.8" fill="#ffe7a3" fill-opacity="0.92"/>
+    </g>
+
+    <!-- Outer magnifier ring (borderless tonal rim, crisp bevel) -->
+    <circle cx="222" cy="222" r="102" fill="none" stroke="url(#ring)" stroke-width="26"/>
+    <circle cx="222" cy="222" r="114.5" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5"/>
+    <circle cx="222" cy="222" r="89.5" fill="none" stroke="#0b0d15" stroke-opacity="0.38" stroke-width="2"/>
+  </g>
+</svg>

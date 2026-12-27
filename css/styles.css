@@ -679,8 +679,9 @@ body.has-query .deck::before { opacity: .82; }
   background: color-mix(in srgb, var(--st-accent, var(--accent-ui)) 22%, rgba(255, 255, 255, .06));
 }
 #st-ytm { --st-accent: #ff2d55; color: #ff9eb2; }
+#st-spotify { --st-accent: #1db954; color: #7ef2a6; }
+#st-tunefind { --st-accent: #ffd36b; color: #ffe29a; }
 #st-google { --st-accent: #5b9bff; color: #a9caff; }
-#st-soundtrakd { --st-accent: #ffd36b; color: #ffe29a; }
 
 /* Explore Directory */
 .filters { margin-bottom: 9px; }
@@ -998,6 +999,13 @@ body.has-query .deck::before { opacity: .82; }
   color: var(--text);
   font: 600 .88rem/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
   overflow-wrap: anywhere;
+}
+.handoff-note {
+  margin: -6px 0 12px;
+  color: var(--pop);
+  font-size: .76rem;
+  line-height: 1.4;
+  opacity: .9;
 }
 .handoff-copy {
   margin: 0 0 14px;

@@ -8,9 +8,9 @@ import {
   quickIds,
   presets,
   picks
-} from './data.js';
-import { initBackground } from './bg.js';
-import { initModals } from './modals.js';
+} from './data.js?v=17';
+import { initBackground } from './bg.js?v=17';
+import { initModals } from './modals.js?v=17';
 
 const $ = id => document.getElementById(id);
 const titleEl = $('title');
@@ -32,10 +32,13 @@ let flashTimer = 0;
 let lastPick = -1;
 let spins = 0;
 
+const activeYear = () => (searchMode === 'both' ? yearEl.value.trim() : '');
+
 const rawQuery = p => {
   const t = titleEl.value.trim();
   if (!t) return '';
-  return ((p && p.titleOnly) || searchMode === 'title' || !yearEl.value.trim()) ? t : `${t} ${yearEl.value.trim()}`;
+  const y = (p && p.titleOnly) ? '' : activeYear();
+  return y ? `${t} ${y}` : t;
 };
 
 function detectDesktop() {
@@ -183,7 +186,10 @@ function isCopyOpen(p) {
 
 async function launchPreset(p) {
   if (!validQuery()) return;
+  const t = titleEl.value.trim();
+  const y = p.titleOnly ? '' : activeYear();
   const q = rawQuery(p);
+  const yearSkipped = !!(p.titleOnly && activeYear());
   const label = p.fullName || p.name;
   const copyUrl = p.copyOpen || (!IS_DESKTOP && p.mobileCopyOpen);
   if (copyUrl) {
@@ -192,10 +198,15 @@ async function launchPreset(p) {
       saveRecent();
       const skip = (() => { try { return localStorage.getItem(SKIP_COPY_KEY) === '1'; } catch (e) { return false; } })();
       if (skip) {
-        window.open(copyUrl, '_blank', 'noopener,noreferrer');
-        toast('Copied "' + q + '" — paste in ' + label);
+        const win = window.open(copyUrl, '_blank');
+        if (win) {
+          try { win.opener = null; } catch (e) {}
+          toast('Copied "' + q + '"' + (yearSkipped ? ' (year skipped)' : '') + ' — paste in ' + label);
+        } else {
+          showCopyHandoffSheet(p, q, copyUrl, yearSkipped);
+        }
       } else {
-        showCopyHandoffSheet(p, q, copyUrl);
+        showCopyHandoffSheet(p, q, copyUrl, yearSkipped);
       }
     } catch (e) {
       showClipboardDialog(
@@ -208,7 +219,7 @@ async function launchPreset(p) {
     return;
   }
   saveRecent();
-  window.open(p.url(q), '_blank', 'noopener,noreferrer');
+  window.open(p.url(q, t, y), '_blank', 'noopener,noreferrer');
 }
 
 function makeTile(p, index) {
@@ -253,7 +264,7 @@ function makeTile(p, index) {
 }
 
 function renderQuick() {
-  $('quick').replaceChildren(...quickIds.map((id, i) => makeTile(presets.find(p => p.id === id), i)));
+  $('quick').replaceChildren(...quickIds.map(id => presets.find(p => p.id === id)).filter(Boolean).map((p, i) => makeTile(p, i)));
 }
 
 function setDirectoryOpen(open) {
@@ -291,7 +302,7 @@ function renderAll() {
   });
   $('all').replaceChildren(...arr.map(p => makeTile(p)));
   $('no-results').classList.toggle('hidden', arr.length > 0);
-  $('all-count').textContent = arr.length + ' destinations';
+  $('all-count').textContent = arr.length + (arr.length === 1 ? ' destination' : ' destinations');
   if (f) setDirectoryOpen(true);
 }
 
@@ -306,6 +317,7 @@ yearEl.addEventListener('input', () => {
       yearEl.setSelectionRange(Math.min(start, cleaned.length), Math.min(start, cleaned.length));
     } catch (e) {}
   }
+  if (searchMode === 'title' && yearEl.value.trim()) searchMode = 'both';
   syncQueryUI();
 });
 [titleEl, yearEl].forEach(el => {
@@ -320,7 +332,7 @@ yearEl.addEventListener('input', () => {
 $('toggle-year').addEventListener('click', () => {
   searchMode = searchMode === 'both' ? 'title' : 'both';
   syncQueryUI();
-  toast(searchMode === 'both' ? 'Year included when present' : 'Title only mode');
+  toast(searchMode === 'both' ? 'Year on (auto-skipped on strict catalogs)' : 'Title only for all sites');
 });
 
 $('copy-query').addEventListener('click', async () => {
@@ -372,17 +384,20 @@ $('clear').addEventListener('click', () => {
 // Soundtracks
 function launchSoundtrack(target) {
   if (!validQuery()) return;
+  const t = titleEl.value.trim();
   const q = rawQuery();
   let dest;
   if (target === 'ytm') dest = 'https://music.youtube.com/search?q=' + enc(q + ' soundtrack');
-  else if (target === 'google') dest = 'https://www.google.com/search?' + qs({ q: q + ' soundtrack' });
-  else dest = 'https://www.soundtrakd.com/search?q=' + plus(q);
+  else if (target === 'spotify') dest = 'https://open.spotify.com/search/' + enc(q + ' soundtrack');
+  else if (target === 'tunefind') dest = 'https://www.tunefind.com/search?query=' + plus(t);
+  else dest = 'https://www.google.com/search?' + qs({ q: q + ' soundtrack' });
   saveRecent();
   window.open(dest, '_blank', 'noopener,noreferrer');
 }
-$('st-ytm').addEventListener('click', () => launchSoundtrack('ytm'));
-$('st-google').addEventListener('click', () => launchSoundtrack('google'));
-$('st-soundtrakd').addEventListener('click', () => launchSoundtrack('soundtrakd'));
+$('st-ytm')?.addEventListener('click', () => launchSoundtrack('ytm'));
+$('st-spotify')?.addEventListener('click', () => launchSoundtrack('spotify'));
+$('st-tunefind')?.addEventListener('click', () => launchSoundtrack('tunefind'));
+$('st-google')?.addEventListener('click', () => launchSoundtrack('google'));
 
 // Explore Directory
 $('filter').addEventListener('input', () => {
@@ -561,6 +576,7 @@ if ('serviceWorker' in navigator) {
 }
 
 syncQueryUI();
+$('filter').placeholder = 'Filter ' + presets.length + ' destinations…';
 renderQuick();
 renderCategories();
 renderAll();

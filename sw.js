@@ -1,10 +1,10 @@
 // Simkl Search Hub service worker. Bump VERSION whenever you push changes.
-const VERSION = 'v16';
+const VERSION = 'v17';
 const CACHE_PREFIX = 'simkl-search-hub-';
 const SHELL = CACHE_PREFIX + 'shell-' + VERSION;
 const FONTS = CACHE_PREFIX + 'fonts-v1';
 const ASSETS = [
-  './', './index.html', './manifest.json',
+  './index.html', './manifest.json',
   './css/styles.css',
   './js/data.js', './js/bg.js', './js/modals.js', './js/app.js',
   './assets/icons/icon.svg',
@@ -56,7 +56,7 @@ self.addEventListener('fetch', e => {
     const net = fetch(req);
     e.respondWith(
       net.then(r => r.clone()).catch(() =>
-        caches.open(SHELL).then(c => c.match(req, { ignoreSearch: true }).then(r => r || c.match('./index.html')))
+        caches.open(SHELL).then(c => c.match('./index.html'))
       )
     );
     e.waitUntil(
@@ -66,6 +66,22 @@ self.addEventListener('fetch', e => {
           await c.put('./index.html', r.clone());
         }
       }).catch(() => {})
+    );
+    return;
+  }
+
+  // Same-origin CSS/JS: network first (prevents HTML/JS version mismatch), cache fallback offline.
+  if (url.pathname.includes('/css/') || url.pathname.includes('/js/')) {
+    e.respondWith(
+      fetch(req).then(async r => {
+        if (r.ok) {
+          const c = await caches.open(SHELL);
+          await c.put(url.origin + url.pathname, r.clone()).catch(() => {});
+        }
+        return r;
+      }).catch(() =>
+        caches.open(SHELL).then(c => c.match(req, { ignoreSearch: true }))
+      )
     );
     return;
   }

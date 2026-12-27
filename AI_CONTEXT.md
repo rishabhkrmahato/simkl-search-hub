@@ -4,13 +4,13 @@ Live URL: `https://rishabhkrmahato.github.io/simkl-search-hub/`
 
 ## File Map
 
-- `index.html` — Lean HTML shell linking `./css/styles.css` and `<script type="module" src="./js/app.js">`. Preserves `#quick-section`, `#all-section`, `#soundtrack-box` anchors for `manifest.json` shortcuts, borderless tonal `.logo.setup-trigger` (`+` pip) button, centered mobile footer, and mobile Back-to-Top.
-- `css/styles.css` — Full Borderless Tonal Obsidian stylesheet (extracted verbatim from the monolithic shell, no build step).
-- `js/data.js` — Zero-DOM constants & presets module: storage keys (`RECENT_KEY`, `SETUP_KEY`, `INSTALLED_KEY`, `SKIP_COPY_KEY`), raw query helpers (`enc`, `plus`, `qs`), `categories`, `quickIds`, 27 `presets`, and 37 `picks`.
-- `js/bg.js` — `initBackground(canvas, containers)` driving `#bg-canvas` (32 rising soft cinema bokeh orbs / `20` active `< 600px`, `64×64` radial sprites, two off-center Reactive Ambilight washes, Dice pulse).
-- `js/modals.js` — `initModals(...)` encapsulating `closeDialog` (200ms exit + `pointerEvents = 'none'` + focus restore), `showClipboardDialog`, `showCopyHandoffSheet`, Add-to-Simkl Setup Sheet (`closeSetupSheet`), and PWA Install Sheet (`closePwaSheet`, no `window.hubInstall` global).
-- `js/app.js` — ES module entry: `?title=`/`?year=` hydration, `rawQuery`, `detectDesktop`, recents, `launchPreset`, grid/directory renders, Deck 3D tilt/glare, cursor spotlight, `.f-sign` toggle, keyboard shortcuts (`/` + `1`–`9` + `Esc`), Back-to-Top, and SW registration.
-- `sw.js` — Service worker (`VERSION = 'v16'`, `CACHE_PREFIX = 'simkl-search-hub-'`). Network-first `navigate` (OK + non-redirected only, `e.waitUntil`), SWR with `e.waitUntil(net)` for Google Fonts and all precached modules, styles, and `assets/icons/*`.
+- `index.html` — Lean HTML shell linking `./css/styles.css?v=17` and `<script type="module" src="./js/app.js?v=17">`. Preserves `#quick-section`, `#all-section`, `#soundtrack-box` (4 pills: YouTube Music, Spotify, TuneFind, Google OST) anchors for `manifest.json` shortcuts, borderless tonal `.logo.setup-trigger` (`+` pip) button, centered mobile footer, and mobile Back-to-Top.
+- `css/styles.css` — Full Borderless Tonal Obsidian stylesheet (extracted verbatim from the monolithic shell, no build step), including `#st-spotify` / `#st-tunefind` pill tints and `.handoff-note`.
+- `js/data.js` — Zero-DOM constants & presets module: storage keys (`RECENT_KEY`, `SETUP_KEY`, `INSTALLED_KEY`, `SKIP_COPY_KEY`), raw query helpers (`enc`, `plus`, `qs`), `categories`, `quickIds`, 27 `presets` (11 `titleOnly` + AniList native `year` param), and 37 `picks`.
+- `js/bg.js` — `initBackground(canvas, containers)` driving `#bg-canvas` (32 rising soft cinema bokeh orbs / `20` active `< 600px`, `64×64` radial sprites, width-only resize rescaling, two off-center Reactive Ambilight washes, Dice pulse).
+- `js/modals.js` — `initModals(...)` encapsulating `closeDialog` (200ms exit + `pointerEvents = 'none'` + focus restore), `showClipboardDialog`, `showCopyHandoffSheet` (optional `yearSkipped` note), Add-to-Simkl Setup Sheet (`closeSetupSheet` immediate `pointerEvents = 'none'`), and PWA Install Sheet (focus capture/restore, no `window.hubInstall` global).
+- `js/app.js` — ES module entry (`?v=17` imports): `?title=`/`?year=` hydration, `activeYear` / `rawQuery`, auto-enable `+ Year` on year input, recents, `launchPreset` (passes `(q, t, y)` + popup-blocker handoff fallback), 4 soundtrack launchers (`tunefind` strictly title-only), dynamic `#filter` placeholder, grid/directory renders, Deck 3D tilt/glare, cursor spotlight, `.f-sign` toggle, keyboard shortcuts (`/` + `1`–`9` + `Esc`), Back-to-Top, and SW registration.
+- `sw.js` — Service worker (`VERSION = 'v17'`, `CACHE_PREFIX = 'simkl-search-hub-'`). Network-first `navigate` (OK + non-redirected only, offline `./index.html` fallback), network-first same-origin `/css/` & `/js/` (cached by `origin + pathname`, offline `ignoreSearch: true`), SWR with `e.waitUntil(net)` for icons/manifest and Google Fonts.
 - `manifest.json` — PWA manifest (`id: "/simkl-search-hub/"`, `#000000` theme/background, `assets/icons/` `any` + `maskable` icon pairs, shortcuts, `related_applications`).
 - `assets/icons/` — `icon.svg` (Borderless Tonal Obsidian vector favicon, `viewBox="0 0 512 512"`, squircle `rx="116"`), `icon-192.png` / `icon-512.png` (`any`, transparent corners), `icon-maskable-192.png` / `icon-maskable-512.png` (`maskable`, full-bleed opaque inside 60% safe zone).
 - `.nojekyll`, `.gitignore`, `README.md` — GitHub Pages & repo hygiene.
@@ -31,8 +31,9 @@ Live URL: `https://rishabhkrmahato.github.io/simkl-search-hub/`
 - **AMOLED Tokens:** `--bg: #000000`, `--surface: #0b0b10`, `--surface-2: #12121a`, `--line: #22222e`, `--line-hi: #363648`, `--text: #f5f5f7`, `--muted: #8b8b9e`, `--accent-ui: #b7c3ff`, `--pop: #ffd36b`, `--simkl: #e65370`.
 - **Footer Toggle:** `.f-sign` (`@rishabhkrm™`) alternates between Google search (`?q=rishabhkrm&nfpr=1`) and `drrkm.pages.dev`.
 - **`presets` Flags (27 destinations):**
-  - `titleOnly: true` — omits year for catalog sites (`justwatch`, `netflix`, `primevideo`, `jiohotstar`, `streamwithvpn`, `plex`, `crunchyroll`).
-  - `mobileCopyOpen: '<url>'` — on `!IS_DESKTOP`, copies query & shows Copy & Open Handoff Sheet (or instant open when skipped) for `netflix`, `primevideo`, `jiohotstar`.
+  - `titleOnly: true` (11) — omits year for strict catalogs (`justwatch`, `netflix`, `primevideo`, `jiohotstar`, `streamwithvpn`, `plex`, `letterboxd`, `metacritic`, `boxoffice`, `mal`, `crunchyroll`).
+  - `anilist` — uses native `?search=<title>&year=<year>` query param when year is active.
+  - `mobileCopyOpen: '<url>'` — on `!IS_DESKTOP`, copies query & shows Copy & Open Handoff Sheet (or instant open when skipped, falling back to sheet if popup blocked) for `netflix`, `primevideo`, `jiohotstar`.
   - `copyOpen: '<url>'` — Copy & Open Handoff Sheet on all devices (`streamwithvpn`).
 - **Storage Keys:** `simklHubRecentTitles` (max 4 `{ t, y }` saved on launch/copy), `simklHubSetupSeen`, `simklHubInstalled`, `simklHubSkipCopyNotice`.
 - **Simkl Placeholders:** `%+TITLE+%` and `%YEAR%` in setup sheet; `?title=` activates `body.has-query`, hiding `.hero-copy` and collapsing `.hero` to a single `780px` column.

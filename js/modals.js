@@ -1,4 +1,4 @@
-import { SETUP_KEY, INSTALLED_KEY, SKIP_COPY_KEY } from './data.js';
+import { SETUP_KEY, INSTALLED_KEY, SKIP_COPY_KEY } from './data.js?v=17';
 
 export function initModals({
   dialogRoot,
@@ -104,7 +104,7 @@ export function initModals({
     area.select();
   }
 
-  function showCopyHandoffSheet(preset, query, openUrl) {
+  function showCopyHandoffSheet(preset, query, openUrl, yearSkipped = false) {
     clearTimeout(dialogCloseTimer);
     if (!dialogRoot.contains(document.activeElement)) lastDialogTrigger = document.activeElement;
     const label = preset.fullName || preset.name;
@@ -133,6 +133,12 @@ export function initModals({
     const qPill = document.createElement('div');
     qPill.className = 'handoff-query';
     qPill.textContent = query;
+
+    const yearNote = yearSkipped ? document.createElement('p') : null;
+    if (yearNote) {
+      yearNote.className = 'handoff-note';
+      yearNote.textContent = 'Year skipped so ' + label + ' matches cleanly.';
+    }
 
     const body = document.createElement('p');
     body.className = 'handoff-copy';
@@ -169,7 +175,7 @@ export function initModals({
     });
 
     actions.append(cancelBtn, openBtn);
-    sheet.append(grab, status, heading, qPill, body, skipLabel, actions);
+    sheet.append(grab, status, heading, qPill, ...(yearNote ? [yearNote] : []), body, skipLabel, actions);
     back.append(sheet);
     back.addEventListener('click', e => {
       if (e.target === back) closeDialog();
@@ -201,6 +207,7 @@ export function initModals({
     const setFlag = v => { try { v ? localStorage.setItem(INSTALLED_KEY, '1') : localStorage.removeItem(INSTALLED_KEY); } catch (e) {} };
 
     let deferredPrompt = null;
+    let lastPwaTrigger = null;
     let installed = isStandalone || getFlag();
     if (isStandalone) setFlag(true);
 
@@ -222,6 +229,7 @@ export function initModals({
     }
 
     openPwaSheet = function () {
+      if (!pwaBackdrop.contains(document.activeElement)) lastPwaTrigger = document.activeElement;
       const can = !!deferredPrompt;
       installBtn.classList.toggle('hidden', !can);
       manual.classList.toggle('hidden', can);
@@ -229,11 +237,17 @@ export function initModals({
       manual.textContent = manualText();
       pwaBackdrop.classList.add('open');
       syncModalLock();
+      (can ? installBtn : dismissBtn)?.focus();
     };
 
     closePwaSheet = function () {
       pwaBackdrop.classList.remove('open');
       syncModalLock();
+      const target = lastPwaTrigger;
+      lastPwaTrigger = null;
+      if (target && target.isConnected && typeof target.focus === 'function') {
+        try { target.focus(); } catch (e) {}
+      }
     };
 
     function markInstalled() {
@@ -309,7 +323,10 @@ export function initModals({
     closeSetupSheet = function () {
       clearTimeout(setupCloseTimer);
       const b = setupRoot.firstElementChild;
-      if (b) b.classList.remove('open');
+      if (b) {
+        b.style.pointerEvents = 'none';
+        b.classList.remove('open');
+      }
       setupCloseTimer = setTimeout(() => {
         setupRoot.replaceChildren();
         syncModalLock();

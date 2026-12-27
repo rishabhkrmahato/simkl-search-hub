@@ -21,7 +21,7 @@ Instead of re-typing titles across streaming apps, rating sites, anime trackers,
 
 - **Dual-Device Billboard Layout:** Borderless Tonal Obsidian UI layered over a rising cinema bokeh and Reactive Ambilight canvas (honoring `prefers-reduced-motion`). Features a spacious `1100px` split hero with a cursor-reactive 3D tilt/glare Search Deck and keycap-styled horizontal Pinned cards on desktop (`≥ 820px`), paired with a zero-scroll 3×3 thumb grid on mobile.
 - **Mobile Copy & Open (`⧉`):** On mobile/touch devices, streaming apps without reliable search deep links (Netflix, Prime Video, JioHotstar) — plus Stream with VPN everywhere — copy your clean query to the clipboard and open a Copy & Open Handoff Sheet (with a **"Don't show this tip again"** opt-out) before launching the service for instant paste.
-- **27 Curated Destinations + 3 Soundtrack Pickers:** Pinned 9-pick grid plus a filterable Explore directory across Streaming, Databases, Reviews, Anime, and Community & Tools, along with YouTube Music, Google OST, and Soundtrakd soundtrack lookups.
+- **27 Curated Destinations + 4 Soundtrack Pickers:** Pinned 9-pick grid plus a filterable Explore directory across Streaming, Databases, Reviews, Anime, and Community & Tools, along with YouTube Music, Spotify, TuneFind (title-only), and Google OST soundtrack lookups. Strict catalogs auto-skip the year (`titleOnly`), while AniList uses its native `year` query filter.
 - **100% Private Local Storage:** Zero analytics, zero tracking, and zero frameworks. Up to 4 recent titles stay strictly in your browser's `localStorage` and are saved only when you launch or copy.
 
 ---

@@ -20,19 +20,19 @@ export const presets = [
   { id: 'stremio', name: 'Stremio', abbr: 'STR', cat: 'Streaming', accent: '#9a69ff', url: q => 'https://www.google.com/search?' + qs({ q: 'Stremio ' + q }) },
 
   { id: 'imdb', name: 'IMDb', abbr: 'IMDb', cat: 'Databases', accent: '#f5c518', url: q => 'https://www.imdb.com/find/?q=' + plus(q) },
-  { id: 'letterboxd', name: 'Letterboxd', abbr: 'LB', cat: 'Databases', accent: '#00e054', url: q => 'https://letterboxd.com/search/' + enc(q) + '/' },
+  { id: 'letterboxd', name: 'Letterboxd', abbr: 'LB', cat: 'Databases', accent: '#00e054', titleOnly: true, url: q => 'https://letterboxd.com/search/' + enc(q) + '/' },
   { id: 'tmdb', name: 'TMDb', abbr: 'TMDb', cat: 'Databases', accent: '#01b4e4', url: q => 'https://www.themoviedb.org/search?query=' + plus(q) },
   { id: 'trakt', name: 'Trakt', abbr: 'TRK', cat: 'Databases', accent: '#ed1c24', url: q => 'https://trakt.tv/search?query=' + plus(q) },
   { id: 'tvdb', name: 'TVDB', abbr: 'TVDB', cat: 'Databases', accent: '#63c77a', url: q => 'https://thetvdb.com/search?query=' + plus(q) },
   { id: 'wikipedia', name: 'Wikipedia', abbr: 'W', cat: 'Databases', accent: '#d8dce6', url: q => 'https://en.wikipedia.org/w/index.php?search=' + plus(q) },
 
   { id: 'rotten-tomatoes', name: 'Rotten Tomatoes', abbr: 'RT', cat: 'Reviews', accent: '#fa320a', url: q => 'https://www.rottentomatoes.com/search?search=' + plus(q) },
-  { id: 'metacritic', name: 'Metacritic', abbr: 'MC', cat: 'Reviews', accent: '#6cc644', url: q => 'https://www.metacritic.com/search/' + enc(q) + '/' },
-  { id: 'boxoffice', name: 'Box Office Mojo', abbr: 'BOM', cat: 'Reviews', accent: '#4db6ac', url: q => 'https://www.boxofficemojo.com/search/?q=' + plus(q) },
+  { id: 'metacritic', name: 'Metacritic', abbr: 'MC', cat: 'Reviews', accent: '#6cc644', titleOnly: true, url: q => 'https://www.metacritic.com/search/' + enc(q) + '/' },
+  { id: 'boxoffice', name: 'Box Office Mojo', abbr: 'BOM', cat: 'Reviews', accent: '#4db6ac', titleOnly: true, url: q => 'https://www.boxofficemojo.com/search/?q=' + plus(q) },
   { id: 'commonsense', name: 'Common Sense', fullName: 'Common Sense Media', abbr: 'CS', cat: 'Reviews', accent: '#ffad43', url: q => 'https://www.google.com/search?' + qs({ q: 'site:commonsensemedia.org ' + q }) },
 
-  { id: 'mal', name: 'MyAnimeList', abbr: 'MAL', cat: 'Anime', accent: '#4778c7', url: q => 'https://myanimelist.net/search/all?q=' + plus(q) },
-  { id: 'anilist', name: 'AniList', abbr: 'AL', cat: 'Anime', accent: '#02a9ff', url: q => 'https://anilist.co/search/anime?search=' + plus(q) },
+  { id: 'mal', name: 'MyAnimeList', abbr: 'MAL', cat: 'Anime', accent: '#4778c7', titleOnly: true, url: q => 'https://myanimelist.net/search/all?q=' + plus(q) },
+  { id: 'anilist', name: 'AniList', abbr: 'AL', cat: 'Anime', accent: '#02a9ff', url: (q, t, y) => 'https://anilist.co/search/anime?' + qs(y ? { search: t, year: y } : { search: t }) },
   { id: 'crunchyroll', name: 'Crunchyroll', abbr: 'CR', cat: 'Anime', accent: '#f47521', titleOnly: true, url: q => 'https://www.crunchyroll.com/search?q=' + plus(q) },
   { id: 'ann', name: 'Anime News Net', fullName: 'Anime News Network', abbr: 'ANN', cat: 'Anime', accent: '#f28d35', url: q => 'https://www.animenewsnetwork.com/search?q=' + plus(q) },
 

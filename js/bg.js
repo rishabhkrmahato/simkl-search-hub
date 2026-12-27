@@ -105,8 +105,7 @@ export function initBackground(canvas, containers = []) {
   }
 
   function resize() {
-    const prevW = w || window.innerWidth;
-    const prevH = h || window.innerHeight;
+    const prevW = w;
     w = window.innerWidth;
     h = window.innerHeight;
     activeCount = w < 600 ? 20 : 32;
@@ -114,12 +113,10 @@ export function initBackground(canvas, containers = []) {
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (prevW && prevH) {
+    if (prevW && w !== prevW) {
       const sx = w / prevW;
-      const sy = h / prevH;
       for (let i = 0; i < MAX_ORBS; i++) {
         orbs[i].x = Math.max(0, Math.min(w, orbs[i].x * sx));
-        orbs[i].y = Math.max(0, Math.min(h, orbs[i].y * sy));
       }
     }
   }

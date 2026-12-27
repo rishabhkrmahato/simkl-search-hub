@@ -8,7 +8,7 @@
 
 [![Live App](https://img.shields.io/badge/Live_App-Launch_Hub-7be3ff?style=for-the-badge&labelColor=09090e)](https://rishabhkrmahato.github.io/simkl-search-hub/)
 [![PWA](https://img.shields.io/badge/PWA-Installable-b7c3ff?style=for-the-badge&labelColor=09090e)](https://rishabhkrmahato.github.io/simkl-search-hub/)
-[![AMOLED #000](https://img.shields.io/badge/AMOLED-%23000000-000000?style=for-the-badge&labelColor=09090e)](https://rishabhkrmahato.github.io/simkl-search-hub/)
+[![AMOLED](https://img.shields.io/badge/AMOLED-Obsidian-e65370?style=for-the-badge&labelColor=09090e)](https://rishabhkrmahato.github.io/simkl-search-hub/)
 [![Vanilla JS](https://img.shields.io/badge/Vanilla_JS-Zero_Dependencies-ffd36b?style=for-the-badge&labelColor=09090e)](https://rishabhkrmahato.github.io/simkl-search-hub/)
 
 </div>
@@ -19,8 +19,8 @@
 
 Instead of re-typing titles across streaming apps, rating sites, anime trackers, and soundtrack finders, **Simkl Search Hub** pairs directly with Simkl Custom Search and launches any destination in one tap.
 
-- **Dual-Device Billboard Layout:** Spacious `1100px` split hero with a cursor-reactive 3D tilt/glare Search Deck and keycap-styled horizontal Pinned cards on desktop (`≥ 820px`), paired with a zero-scroll 3×3 thumb grid on mobile.
-- **Mobile Copy & Open (`⧉`):** On mobile/touch devices, streaming apps without reliable search deep links (Netflix, Prime Video, JioHotstar) — plus Stream with VPN everywhere — copy your clean query to the clipboard and open the service for instant paste.
+- **Dual-Device Billboard Layout:** Borderless Tonal Obsidian UI layered over a rising cinema bokeh and Reactive Ambilight canvas (honoring `prefers-reduced-motion`). Features a spacious `1100px` split hero with a cursor-reactive 3D tilt/glare Search Deck and keycap-styled horizontal Pinned cards on desktop (`≥ 820px`), paired with a zero-scroll 3×3 thumb grid on mobile.
+- **Mobile Copy & Open (`⧉`):** On mobile/touch devices, streaming apps without reliable search deep links (Netflix, Prime Video, JioHotstar) — plus Stream with VPN everywhere — copy your clean query to the clipboard and open a Copy & Open Handoff Sheet (with a **"Don't show this tip again"** opt-out) before launching the service for instant paste.
 - **27 Curated Destinations + 3 Soundtrack Pickers:** Pinned 9-pick grid plus a filterable Explore directory across Streaming, Databases, Reviews, Anime, and Community & Tools, along with YouTube Music, Google OST, and Soundtrakd soundtrack lookups.
 - **100% Private Local Storage:** Zero analytics, zero tracking, and zero frameworks. Up to 4 recent titles stay strictly in your browser's `localStorage` and are saved only when you launch or copy.
 
@@ -42,6 +42,26 @@ Instead of re-typing titles across streaming apps, rating sites, anime trackers,
 | `1` – `9` | Launch the corresponding pinned destination |
 | `Enter` | Dismiss the active title/year input |
 | `Esc` | Blur the active input or close open modals |
+
+---
+
+## Project Structure & Customization
+
+No build step or framework — pure native browser ES modules:
+
+```text
+├── index.html          # Shell linking styles, ES module entry & anchors
+├── css/styles.css      # Borderless Tonal Obsidian stylesheet
+├── js/
+│   ├── data.js         # Destinations, pinned picks, categories & URLs
+│   ├── bg.js           # Rising cinema bokeh & Reactive Ambilight canvas
+│   ├── modals.js       # Setup, PWA install & Copy & Open handoff sheets
+│   └── app.js          # Query hydration, rendering, shortcuts & SW boot
+├── assets/icons/       # Vector favicon plus standard & maskable PNG icons
+└── sw.js               # Offline-first service worker & cache
+```
+
+To fork or customize, edit `js/data.js` — destinations, pinned picks (`quickIds`), random picks, and regional URLs (such as JustWatch `/in/` and JioHotstar) all live there in one zero-DOM module. Bump `VERSION` in `sw.js` after editing cached files so installed PWAs pick up changes.
 
 ---
 

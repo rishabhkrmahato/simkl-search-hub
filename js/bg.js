@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Rishabh Kumar Mahato (rishabhkrm) | https://github.com/rishabhkrmahato/simkl-search-hub
 export function initBackground(canvas, containers = []) {
   const noop = { pulseAmbilight: () => {} };
   if (!canvas || !canvas.getContext) return noop;

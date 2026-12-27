@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Rishabh Kumar Mahato (rishabhkrm) | https://github.com/rishabhkrmahato/simkl-search-hub
 export const RECENT_KEY = 'simklHubRecentTitles';
 export const SETUP_KEY = 'simklHubSetupSeen';
 export const INSTALLED_KEY = 'simklHubInstalled';

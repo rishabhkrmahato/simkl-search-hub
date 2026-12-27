@@ -10,6 +10,7 @@
 [![PWA](https://img.shields.io/badge/PWA-Installable-b7c3ff?style=for-the-badge&labelColor=09090e)](https://rishabhkrmahato.github.io/simkl-search-hub/)
 [![AMOLED](https://img.shields.io/badge/AMOLED-Obsidian-e65370?style=for-the-badge&labelColor=09090e)](https://rishabhkrmahato.github.io/simkl-search-hub/)
 [![Vanilla JS](https://img.shields.io/badge/Vanilla_JS-Zero_Dependencies-ffd36b?style=for-the-badge&labelColor=09090e)](https://rishabhkrmahato.github.io/simkl-search-hub/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-6ee7b7?style=for-the-badge&labelColor=09090e)](./LICENSE)
 
 </div>
 
@@ -66,5 +67,5 @@ To fork or customize, edit `js/data.js` — destinations, pinned picks (`quickId
 ---
 
 <div align="center">
-  <sub>Built by <a href="https://drrkm.pages.dev">@rishabhkrm</a> · Pure HTML, CSS, JavaScript &amp; Service Worker offline shell</sub>
+  <sub>Built by <a href="https://drrkm.pages.dev">@rishabhkrm</a> · Pure HTML, CSS, JavaScript &amp; Service Worker offline shell · <a href="./LICENSE">MIT License</a></sub>
 </div>

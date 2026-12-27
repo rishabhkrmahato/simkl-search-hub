@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Rishabh Kumar Mahato (rishabhkrm) | https://github.com/rishabhkrmahato/simkl-search-hub
 import {
   RECENT_KEY,
   SKIP_COPY_KEY,
@@ -8,9 +10,9 @@ import {
   quickIds,
   presets,
   picks
-} from './data.js?v=17';
-import { initBackground } from './bg.js?v=17';
-import { initModals } from './modals.js?v=17';
+} from './data.js?v=18';
+import { initBackground } from './bg.js?v=18';
+import { initModals } from './modals.js?v=18';
 
 const $ = id => document.getElementById(id);
 const titleEl = $('title');

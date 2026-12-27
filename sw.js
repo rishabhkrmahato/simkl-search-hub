@@ -1,5 +1,7 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Rishabh Kumar Mahato (rishabhkrm) | https://github.com/rishabhkrmahato/simkl-search-hub
 // Simkl Search Hub service worker. Bump VERSION whenever you push changes.
-const VERSION = 'v17';
+const VERSION = 'v18';
 const CACHE_PREFIX = 'simkl-search-hub-';
 const SHELL = CACHE_PREFIX + 'shell-' + VERSION;
 const FONTS = CACHE_PREFIX + 'fonts-v1';

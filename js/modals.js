@@ -1,4 +1,6 @@
-import { SETUP_KEY, INSTALLED_KEY, SKIP_COPY_KEY } from './data.js?v=17';
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Rishabh Kumar Mahato (rishabhkrm) | https://github.com/rishabhkrmahato/simkl-search-hub
+import { SETUP_KEY, INSTALLED_KEY, SKIP_COPY_KEY } from './data.js?v=18';
 
 export function initModals({
   dialogRoot,

@@ -39,9 +39,9 @@ export const presets = [
   { id: 'ann', name: 'Anime News Net', fullName: 'Anime News Network', abbr: 'ANN', cat: 'Anime', accent: '#f28d35', url: q => 'https://www.animenewsnetwork.com/search?q=' + plus(q) },
 
   { id: 'google', name: 'Google', abbr: 'G', cat: 'Community & Tools', accent: '#4285f4', url: q => 'https://www.google.com/search?q=' + plus(q) },
-  { id: 'youtube', name: 'YouTube', abbr: '▶', cat: 'Community & Tools', accent: '#ff0033', url: q => 'https://www.youtube.com/results?search_query=' + plus(q) },
+  { id: 'youtube', name: 'YouTube', abbr: 'YT', cat: 'Community & Tools', accent: '#ff0033', url: q => 'https://www.youtube.com/results?search_query=' + plus(q) },
   { id: 'reddit', name: 'Reddit', abbr: 'r/', cat: 'Community & Tools', accent: '#ff4500', url: q => 'https://www.reddit.com/search/?q=' + plus(q) },
-  { id: 'x', name: 'X', abbr: '𝕏', cat: 'Community & Tools', accent: '#e7ebf5', url: q => 'https://x.com/search?q=' + plus(q) },
+  { id: 'x', name: 'X', abbr: 'X', cat: 'Community & Tools', accent: '#e7ebf5', url: q => 'https://x.com/search?q=' + plus(q) },
   { id: 'opensubtitles', name: 'OpenSubtitles', abbr: 'SUB', cat: 'Community & Tools', accent: '#f1c34b', url: q => 'https://www.opensubtitles.com/en/en/search-all/q-' + plus(q) },
   { id: 'fandom', name: 'Fandom', abbr: 'FAN', cat: 'Community & Tools', accent: '#3da9fc', url: q => 'https://community.fandom.com/wiki/Special:Search?' + qs({ query: q, scope: 'cross-wiki' }) }
 ];

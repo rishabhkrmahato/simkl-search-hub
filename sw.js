@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Rishabh Kumar Mahato (rishabhkrm) | https://github.com/rishabhkrmahato/simkl-search-hub
 // Simkl Search Hub service worker. Bump VERSION whenever you push changes.
-const VERSION = 'v18';
+const VERSION = 'v19';
 const CACHE_PREFIX = 'simkl-search-hub-';
 const SHELL = CACHE_PREFIX + 'shell-' + VERSION;
 const FONTS = CACHE_PREFIX + 'fonts-v1';
@@ -42,7 +42,7 @@ self.addEventListener('fetch', e => {
       const net = fetch(req).then(async r => {
         if (r.ok || r.type === 'opaque') await cache.put(req, r.clone()).catch(() => {});
         return r;
-      }).catch(() => hit);
+      }).catch(() => hit || Response.error());
       return { hit, net };
     });
     e.respondWith(p.then(({ hit, net }) => hit || net));
@@ -58,7 +58,7 @@ self.addEventListener('fetch', e => {
     const net = fetch(req);
     e.respondWith(
       net.then(r => r.clone()).catch(() =>
-        caches.open(SHELL).then(c => c.match('./index.html'))
+        caches.open(SHELL).then(c => c.match('./index.html')).then(r => r || Response.error())
       )
     );
     e.waitUntil(
@@ -82,7 +82,7 @@ self.addEventListener('fetch', e => {
         }
         return r;
       }).catch(() =>
-        caches.open(SHELL).then(c => c.match(req, { ignoreSearch: true }))
+        caches.open(SHELL).then(c => c.match(req, { ignoreSearch: true })).then(r => r || Response.error())
       )
     );
     return;
@@ -94,7 +94,7 @@ self.addEventListener('fetch', e => {
     const net = fetch(req).then(async r => {
       if (r.ok) await cache.put(req, r.clone()).catch(() => {});
       return r;
-    }).catch(() => hit);
+    }).catch(() => hit || Response.error());
     return { hit, net };
   });
   e.respondWith(p.then(({ hit, net }) => hit || net));

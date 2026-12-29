@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Rishabh Kumar Mahato (rishabhkrm) | https://github.com/rishabhkrmahato/simkl-search-hub
-import { SETUP_KEY, INSTALLED_KEY, SKIP_COPY_KEY } from './data.js?v=18';
+import { SETUP_KEY, INSTALLED_KEY, SKIP_COPY_KEY } from './data.js?v=19';
 
 export function initModals({
   dialogRoot,
@@ -11,10 +11,23 @@ export function initModals({
   toast,
   copyText,
   saveRecent,
-  syncModalLock
+  syncModalLock,
+  openExternal
 }) {
   let dialogCloseTimer = 0;
   let lastDialogTrigger = null;
+
+  function bindBackdropClose(el, onClose) {
+    let downOnBackdrop = false;
+    el.addEventListener('pointerdown', e => {
+      downOnBackdrop = e.target === el;
+    });
+    el.addEventListener('click', e => {
+      const shouldClose = e.target === el && downOnBackdrop;
+      downOnBackdrop = false;
+      if (shouldClose) onClose();
+    });
+  }
 
   function restoreDialogFocus() {
     const target = lastDialogTrigger;
@@ -79,17 +92,19 @@ export function initModals({
       } catch (e) {
         area.focus();
         area.select();
+        try { area.setSelectionRange(0, area.value.length); } catch (e) {}
         toast('Copy failed — text selected for manual copy.');
       }
     };
     actions.append(close, retry);
     if (openLabel && openUrl) {
+      retry.className = 'btn';
       const openBtn = document.createElement('button');
       openBtn.type = 'button';
       openBtn.className = 'btn primary';
       openBtn.textContent = openLabel;
       openBtn.onclick = () => {
-        window.open(openUrl, '_blank', 'noopener,noreferrer');
+        openExternal(openUrl);
         saveRecent();
         closeDialog();
       };
@@ -97,16 +112,15 @@ export function initModals({
     }
     box.append(h, p, area, actions);
     back.append(box);
-    back.addEventListener('click', e => {
-      if (e.target === back) closeDialog();
-    });
+    bindBackdropClose(back, closeDialog);
     dialogRoot.append(back);
     syncModalLock();
     area.focus();
     area.select();
+    try { area.setSelectionRange(0, area.value.length); } catch (e) {}
   }
 
-  function showCopyHandoffSheet(preset, query, openUrl, yearSkipped = false) {
+  function showCopyHandoffSheet(preset, query, openUrl, yearSkipped = false, popupBlocked = false) {
     clearTimeout(dialogCloseTimer);
     if (!dialogRoot.contains(document.activeElement)) lastDialogTrigger = document.activeElement;
     const label = preset.fullName || preset.name;
@@ -144,14 +158,17 @@ export function initModals({
 
     const body = document.createElement('p');
     body.className = 'handoff-copy';
-    body.textContent = preset.copyOpen
-      ? label + " doesn't support direct search links. Your title is copied — open the site, tap Search, and paste it there."
-      : label + " doesn't allow direct search links from outside. Your title is copied — open the app, tap Search, and paste it there.";
+    body.textContent = popupBlocked
+      ? 'Your browser blocked auto-open after copying. Tap below to open ' + label + ' and paste your title.'
+      : preset.copyOpen
+        ? label + " doesn't support direct search links. Your title is copied — open the site, tap Search, and paste it there."
+        : label + " doesn't allow direct search links from outside. Your title is copied — open the app, tap Search, and paste it there.";
 
     const skipLabel = document.createElement('label');
     skipLabel.className = 'handoff-skip';
     const skipCheck = document.createElement('input');
     skipCheck.type = 'checkbox';
+    if (popupBlocked) skipCheck.checked = true;
     const skipText = document.createElement('span');
     skipText.textContent = "Don't show this tip again";
     skipLabel.append(skipCheck, skipText);
@@ -169,19 +186,18 @@ export function initModals({
     openBtn.className = 'btn primary';
     openBtn.textContent = 'Open ' + label + ' ↗';
     openBtn.addEventListener('click', () => {
-      if (skipCheck.checked) {
-        try { localStorage.setItem(SKIP_COPY_KEY, '1'); } catch (e) {}
-      }
-      window.open(openUrl, '_blank', 'noopener,noreferrer');
+      try {
+        if (skipCheck.checked) localStorage.setItem(SKIP_COPY_KEY, '1');
+        else if (popupBlocked) localStorage.removeItem(SKIP_COPY_KEY);
+      } catch (e) {}
+      openExternal(openUrl);
       closeDialog();
     });
 
     actions.append(cancelBtn, openBtn);
     sheet.append(grab, status, heading, qPill, ...(yearNote ? [yearNote] : []), body, skipLabel, actions);
     back.append(sheet);
-    back.addEventListener('click', e => {
-      if (e.target === back) closeDialog();
-    });
+    bindBackdropClose(back, closeDialog);
     dialogRoot.append(back);
     syncModalLock();
     requestAnimationFrame(() => {
@@ -297,7 +313,7 @@ export function initModals({
     });
     dismissBtn.addEventListener('click', closePwaSheet);
     doneBtn.addEventListener('click', markInstalled);
-    pwaBackdrop.addEventListener('click', e => { if (e.target === pwaBackdrop) closePwaSheet(); });
+    bindBackdropClose(pwaBackdrop, closePwaSheet);
   }
 
   // Add to Simkl Setup Sheet
@@ -332,8 +348,8 @@ export function initModals({
       setupCloseTimer = setTimeout(() => {
         setupRoot.replaceChildren();
         syncModalLock();
+        openSetupBtn.focus();
       }, 220);
-      openSetupBtn.focus();
     };
 
     openSetupBtn.addEventListener('click', () => {
@@ -347,9 +363,10 @@ export function initModals({
       q('#setup-test').href = hubBase() + '?title=Interstellar&year=2014';
       if (local) q('#setup-warn').classList.remove('hidden');
       if (canInstall()) q('#setup-install').classList.remove('hidden');
+      bindBackdropClose(back, closeSetupSheet);
       back.addEventListener('click', async e => {
         const t = e.target;
-        if (t === back || t.closest('.sheet-x')) { closeSetupSheet(); return; }
+        if (t.closest('.sheet-x')) { closeSetupSheet(); return; }
         if (t.closest('#setup-copy')) {
           const text = link();
           try {

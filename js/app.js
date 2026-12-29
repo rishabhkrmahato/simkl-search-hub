@@ -10,14 +10,16 @@ import {
   quickIds,
   presets,
   picks
-} from './data.js?v=18';
-import { initBackground } from './bg.js?v=18';
-import { initModals } from './modals.js?v=18';
+} from './data.js?v=19';
+import { initBackground } from './bg.js?v=19';
+import { initModals } from './modals.js?v=19';
 
 const $ = id => document.getElementById(id);
 const titleEl = $('title');
 const yearEl = $('year');
 const deckEl = document.querySelector('.deck');
+const wrapEl = document.querySelector('.wrap');
+const backToTop = $('back-to-top');
 const dialogRoot = $('dialog-root');
 const setupRoot = $('setup-root');
 const pwaBackdrop = $('pwa-backdrop');
@@ -45,19 +47,28 @@ const rawQuery = p => {
 
 function detectDesktop() {
   try {
-    const n = navigator;
-    const uad = n.userAgentData;
-    if (uad && uad.mobile === true) return false;
-    if (/Android|iPhone|iPad|iPod|Mobile|Silk|Kindle|BlackBerry|Opera Mini/i.test(n.userAgent || '')) return false;
-    if (!(matchMedia('(pointer: fine)').matches && matchMedia('(hover: hover)').matches)) return false;
-    if (Math.min(screen.width, screen.height) < 600) return false;
-    if ((n.maxTouchPoints || 0) > 0 && Math.max(screen.width, screen.height) < 1000) return false;
-    return true;
-  } catch (e) {
-    return false;
-  }
+    const n = navigator, ua = n.userAgent || '';
+    if (n.userAgentData && n.userAgentData.mobile === true) return false;
+    if (/Android|iPhone|iPad|iPod|Mobile|Silk|Kindle|BlackBerry|Opera Mini/i.test(ua)) return false;
+    if (/Macintosh/i.test(ua) && (n.maxTouchPoints || 0) > 1) return false;
+    return matchMedia('(pointer: fine)').matches && matchMedia('(hover: hover)').matches;
+  } catch (e) { return false; }
 }
 let IS_DESKTOP = detectDesktop();
+
+function openExternal(url) {
+  const win = window.open(url, '_blank');
+  if (win) { try { win.opener = null; } catch (e) {} return true; }
+  location.assign(url);
+  return false;
+}
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+function makeSvgEl(tag, attrs) {
+  const el = document.createElementNS(SVG_NS, tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
 
 function toast(msg) {
   const el = $('toast');
@@ -70,6 +81,8 @@ function toast(msg) {
 function syncModalLock() {
   const open = dialogRoot.childElementCount > 0 || setupRoot.childElementCount > 0 || pwaBackdrop.classList.contains('open');
   document.documentElement.classList.toggle('modal-open', open);
+  if (wrapEl) wrapEl.inert = open;
+  if (backToTop) backToTop.inert = open;
 }
 
 function readRecent() {
@@ -179,7 +192,8 @@ const {
   toast,
   copyText,
   saveRecent,
-  syncModalLock
+  syncModalLock,
+  openExternal
 });
 
 function isCopyOpen(p) {
@@ -204,8 +218,10 @@ async function launchPreset(p) {
         if (win) {
           try { win.opener = null; } catch (e) {}
           toast('Copied "' + q + '"' + (yearSkipped ? ' (year skipped)' : '') + ' — paste in ' + label);
+        } else if (!IS_DESKTOP) {
+          location.assign(copyUrl);
         } else {
-          showCopyHandoffSheet(p, q, copyUrl, yearSkipped);
+          showCopyHandoffSheet(p, q, copyUrl, yearSkipped, true);
         }
       } else {
         showCopyHandoffSheet(p, q, copyUrl, yearSkipped);
@@ -221,7 +237,7 @@ async function launchPreset(p) {
     return;
   }
   saveRecent();
-  window.open(p.url(q, t, y), '_blank', 'noopener,noreferrer');
+  openExternal(p.url(q, t, y));
 }
 
 function makeTile(p, index) {
@@ -240,7 +256,13 @@ function makeTile(p, index) {
   const ico = document.createElement('span');
   ico.className = 'tile-icon';
   ico.setAttribute('aria-hidden', 'true');
-  ico.textContent = p.abbr;
+  if (p.id === 'youtube') {
+    const svg = makeSvgEl('svg', { width: '14', height: '14', viewBox: '0 0 24 24', fill: 'currentColor', 'aria-hidden': 'true' });
+    svg.append(makeSvgEl('path', { d: 'M8 5.5v13l11-6.5z' }));
+    ico.append(svg);
+  } else {
+    ico.textContent = p.abbr;
+  }
 
   const name = document.createElement('span');
   name.className = 'tile-name';
@@ -257,7 +279,26 @@ function makeTile(p, index) {
   }
   const arrow = document.createElement('span');
   arrow.className = 'tile-arrow';
-  arrow.textContent = copyMode ? '⧉' : '↗';
+  if (copyMode) {
+    const svg = makeSvgEl('svg', {
+      width: '13',
+      height: '13',
+      viewBox: '0 0 16 16',
+      fill: 'none',
+      stroke: 'currentColor',
+      'stroke-width': '1.6',
+      'stroke-linecap': 'round',
+      'stroke-linejoin': 'round',
+      'aria-hidden': 'true'
+    });
+    svg.append(
+      makeSvgEl('rect', { x: '5.5', y: '5.5', width: '8', height: '8', rx: '1.5' }),
+      makeSvgEl('path', { d: 'M10.5 5.5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2' })
+    );
+    arrow.append(svg);
+  } else {
+    arrow.textContent = '↗';
+  }
   meta.append(arrow);
 
   b.append(ico, name, meta);
@@ -353,7 +394,7 @@ $('simkl-search').addEventListener('click', () => {
   if (!validQuery()) return;
   const q = rawQuery();
   saveRecent();
-  window.open('https://simkl.com/search/?type=all&q=' + enc(q), '_blank', 'noopener,noreferrer');
+  openExternal('https://simkl.com/search/?type=all&q=' + enc(q));
 });
 
 $('randomize').addEventListener('click', () => {
@@ -394,7 +435,7 @@ function launchSoundtrack(target) {
   else if (target === 'tunefind') dest = 'https://www.tunefind.com/search?query=' + plus(t);
   else dest = 'https://www.google.com/search?' + qs({ q: q + ' soundtrack' });
   saveRecent();
-  window.open(dest, '_blank', 'noopener,noreferrer');
+  openExternal(dest);
 }
 $('st-ytm')?.addEventListener('click', () => launchSoundtrack('ytm'));
 $('st-spotify')?.addEventListener('click', () => launchSoundtrack('spotify'));
@@ -492,7 +533,7 @@ document.addEventListener('pointermove', e => {
     hint();
     a.addEventListener('click', e => {
       e.preventDefault();
-      window.open(dest[i][0], '_blank', 'noopener,noreferrer');
+      openExternal(dest[i][0]);
       i = 1 - i;
       hint();
     });
@@ -552,7 +593,6 @@ function refreshGate() {
 });
 
 // Mobile Back-to-Top button
-const backToTop = $('back-to-top');
 if (backToTop) {
   const syncTopBtn = () => {
     const show = window.scrollY > 300;

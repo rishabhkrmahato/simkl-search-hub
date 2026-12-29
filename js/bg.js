@@ -108,13 +108,17 @@ export function initBackground(canvas, containers = []) {
 
   function resize() {
     const prevW = w;
-    w = window.innerWidth;
-    h = window.innerHeight;
+    w = canvas.clientWidth || window.innerWidth;
+    h = canvas.clientHeight || window.innerHeight;
     activeCount = w < 600 ? 20 : 32;
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    canvas.width = Math.round(w * dpr);
-    canvas.height = Math.round(h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const pw = Math.round(w * dpr);
+    const ph = Math.round(h * dpr);
+    if (canvas.width !== pw || canvas.height !== ph) {
+      canvas.width = pw;
+      canvas.height = ph;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
     if (prevW && w !== prevW) {
       const sx = w / prevW;
       for (let i = 0; i < MAX_ORBS; i++) {
@@ -234,6 +238,7 @@ export function initBackground(canvas, containers = []) {
   containers.forEach(bindAmb);
   window.addEventListener('resize', resize, { passive: true });
   document.addEventListener('visibilitychange', syncLoop);
+  window.addEventListener('pageshow', syncLoop);
   if (reduced.addEventListener) reduced.addEventListener('change', syncLoop);
   else if (reduced.addListener) reduced.addListener(syncLoop);
   syncLoop();
